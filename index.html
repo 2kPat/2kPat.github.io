@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<!--
+Kierunek:
+1. Akcja: pobrać PulPet.exe. Druga publiczność: osoba z Riotu, która sprawdza, co program robi.
+2. Pomysł: strona jest pulpitem. Wielki napis „PulPet”, a po jego literach chodzi prawdziwy zwierzak z programu. Można go wybrać, pogłaskać i rzucić.
+3. Wzór: okno samego PulPeta (kolory, czcionka), muji.com w tym, ile wyciąć.
+4. Paleta z programu: niebo D5E6F2, tusz 1C2B45, żółty FFCB3D tylko na pobieraniu i na wybranym zwierzaku.
+5. Rubik, czcionka programu: gruby do nagłówków, zwykły do tekstu.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PulPet: a pet that lives on your desktop</title>
+<meta name="description" content="A free desktop pet for Windows 11. 49 animals that walk on your windows, eat popcorn with you and play with whatever you draw.">
+<meta property="og:title" content="PulPet: a pet that lives on your desktop">
+<meta property="og:description" content="49 animals that walk on your windows, eat popcorn with you and play with whatever you draw. Free, for Windows 11.">
+<meta property="og:image" content="https://2kpat.github.io/obrazki/og.png">
+<meta property="og:url" content="https://2kpat.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#D5E6F2">
+<link rel="icon" href="obrazki/ikona.png">
+<link rel="stylesheet" href="styl.css">
+<script>
+  // Przed rysowaniem, żeby nie mignął zły język.
+  document.documentElement.lang = /[?&](pl|en)\b/.exec(location.search)?.[1] || localStorage.jezyk || (navigator.language.startsWith('pl') ? 'pl' : 'en');
+</script>
+</head>
+<body>
+
+<header>
+  <button id="siad" type="button" data-pl="Zatrzymaj zwierzaka i film albo puść je dalej" data-en="Stop the pet and the video, or let them go"><span lang="pl"></span><span lang="en"></span></button>
+  <button id="jezyk" type="button"><span lang="pl">English</span><span lang="en">Polski</span></button>
+</header>
+
+<main>
+<section id="start">
+  <h1 id="napis" aria-label="PulPet"><span aria-hidden="true">P</span><span aria-hidden="true">u</span><span aria-hidden="true">l</span><span aria-hidden="true">P</span><span aria-hidden="true">e</span><span aria-hidden="true">t</span><i aria-hidden="true"></i></h1>
+  <div class="wstep">
+    <div>
+      <p class="haslo"><span lang="pl">Zwierzak, który mieszka na Twoim pulpicie.</span><span lang="en">A pet that lives on your desktop.</span></p>
+      <p class="co-robi"><span lang="pl">Chodzi po oknach, przynosi popcorn do filmu i ma swoje zdanie.</span><span lang="en">It walks on your windows, brings popcorn to your movies and talks back.</span></p>
+    </div>
+    <div class="bierz">
+      <a class="pobierz" href="https://github.com/2kPat/pulpet/releases/latest/download/PulPet.exe"><span lang="pl">Pobierz PulPeta</span><span lang="en">Download PulPet</span></a>
+      <p>
+        <span lang="pl"><span class="na-pc">Windows 11, jeden plik, 33 MB, bez instalacji.<br></span>Za darmo, bez reklam i bez konta.<br><a href="#bezpieczne">Czy to bezpieczne?</a> <a href="#liga">Grasz w ligę?</a></span>
+        <span lang="en"><span class="na-pc">Windows 11, one file, 33 MB, nothing to install.<br></span>Free, no ads, no account.<br><a href="#bezpieczne">Is it safe?</a> <a href="#liga">Play League?</a></span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="pokaz">
+  <div class="kino">
+    <video muted loop playsinline preload="none" data-pl="Film: piesek spada na pulpit, ogląda film z popcornem, wchodzi do narysowanego domku i rzuca się śnieżkami z kotkiem, a potem zmienia się w kolejne zwierzaki, aż do 49" data-en="Video: a puppy drops onto the desktop, watches a movie with popcorn, moves into a drawn house and has a snowball fight with a kitten, then turns into one animal after another, up to 49"></video>
+    <p>
+      <button id="gra" type="button"></button>
+      <button id="glos" type="button"></button>
+    </p>
+  </div>
+  <div class="tylko-pc"><a class="pobierz" href="https://github.com/2kPat/pulpet/releases/latest/download/PulPet.exe"><span lang="pl">Pobierz PulPeta</span><span lang="en">Download PulPet</span></a></div>
+</section>
+
+<section id="wybor">
+  <h2><span lang="pl">Kto ma u Ciebie zamieszkać?</span><span lang="en">Who's moving in?</span></h2>
+  <p class="pod">
+    <span lang="pl">Kliknij, a spadnie z nieba. Potem możesz go pogłaskać albo złapać i rzucić, tak samo jak w programie.</span>
+    <span lang="en">Pick one and it drops from the sky. Then pet it, or pick it up and throw it, just like in the app.</span>
+  </p>
+  <div id="stado"></div>
+  <button id="wszystkie" type="button"><span lang="pl">Pokaż wszystkie 49</span><span lang="en">Show all 49</span></button>
+  <p class="pod">
+    <span lang="pl">W programie każdy ma swoje rasy i kolory, razem 217. Buldog obraża się po dwóch śnieżkach, labrador dopiero po dziewięciu.</span>
+    <span lang="en">In the app, they come in different breeds and colors, 217 in all. The bulldog sulks after two snowballs. The Lab takes nine.</span>
+  </p>
+  <div class="tylko-tel"><a class="pobierz" href="https://github.com/2kPat/pulpet/releases/latest/download/PulPet.exe"><span lang="pl">Pobierz PulPeta</span><span lang="en">Download PulPet</span></a></div>
+</section>
+
+<section id="film" class="scena">
+  <h2><span lang="pl">Włączasz film, on przynosi popcorn.</span><span lang="en">You start a movie, it brings popcorn.</span></h2>
+  <img class="rusza" data-plik="film" src="obrazki/film-stoi.webp" width="1430" height="384" data-pl="Piesek, słonik, żabka i papuga siedzą tyłem, a do kubełków wpada im popcorn" data-en="Dog, elephant, frog and parrot sit with their backs to us while popcorn falls into their buckets" alt="">
+  <div class="obok">
+    <p>
+      <span lang="pl">Siada tyłem do Ciebie, przodem do ekranu. Co jakiś czas ogląda się i pyta, czy Ci się podoba. Gdy popcorn się skończy, trzęsie pustym kubełkiem, bo może coś jeszcze wypadnie. Na pełnym ekranie też z Tobą obejrzy, jeśli mu na to pozwolisz w ustawieniach.</span>
+      <span lang="en">It sits facing the screen, with its back to you. Now and then it turns around to ask if you like the movie. When the popcorn runs out, it shakes the empty bucket, just in case. It'll watch in full screen too, if you turn that on in settings.</span>
+    </p>
+    <img class="rusza" data-plik="muzyka" src="obrazki/muzyka-stoi.webp" width="1430" height="384" data-pl="Lisek, chomik, smok i włochata krówka w słuchawkach kiwają się do muzyki" data-en="Fox, hamster, dragon and highland cow in headphones, nodding to the music" alt="">
+    <p>
+      <span lang="pl">Gdy leci muzyka, zakłada słuchawki, kiwa się w jej tempie i pokazuje słowa.</span>
+      <span lang="en">When music plays, it puts on headphones, nods to the beat and shows the lyrics.</span>
+    </p>
+  </div>
+</section>
+
+<section id="rysunek" class="scena">
+  <div>
+    <h2><span lang="pl">Zamieszka w domku, który narysujesz.</span><span lang="en">It moves into the house you draw.</span></h2>
+    <p>
+      <span lang="pl">Rysujesz ołówkiem wprost na pulpicie, a zwierzak podchodzi i zgaduje, co to jest. Zna 36 rzeczy: na półkę wskakuje, w łóżku się kładzie, a zamknięty w kółku ma o to pretensje.</span>
+      <span lang="en">You draw right on your desktop, and the pet walks up and guesses what it is. It knows 36 things: it jumps on shelves, lies down in beds, and complains if you draw a circle around it.</span>
+    </p>
+  </div>
+  <div class="kartka">
+    <p class="dymek"><span lang="pl">Z okna popatrzę na poddanych.</span><span lang="en">I'll survey my subjects from the window.</span></p>
+    <svg viewBox="0 0 400 330" role="img" data-pl="Domek narysowany kredką, w środku siedzi kotek" data-en="A house drawn in crayon with a kitten inside">
+      <path pathLength="1" d="M62 316 C58 262 64 214 60 158"/>
+      <path pathLength="1" d="M28 172 C92 118 146 62 201 22 C250 66 312 124 372 170"/>
+      <path pathLength="1" d="M338 154 C344 212 335 266 341 314"/>
+      <path pathLength="1" d="M50 317 C150 311 246 320 352 313"/>
+    </svg>
+    <div class="klatka" style="--z:url(zwierzaki/kot.webp)"></div>
+  </div>
+</section>
+
+<section id="para" class="scena">
+  <h2><span lang="pl">Każda para ma własne rozmowy.</span><span lang="en">Every pair has its own conversations.</span></h2>
+  <div class="rozmowy"></div>
+  <p class="pod">
+    <span lang="pl">Możesz mieć dwa zwierzaki naraz. Dzielą się jedzeniem, bawią w berka i siłują na niby.</span>
+    <span lang="en">You can have two pets at once. They share food, play tag and wrestle for fun.</span>
+  </p>
+</section>
+
+<section id="okno">
+  <div>
+    <h2><span lang="pl">Psoci tyle, ile pozwolisz.</span><span lang="en">As much mischief as you allow.</span></h2>
+    <p><span lang="pl">Potrafi złapać kursor, pociągnąć albo zwinąć okno i przestawić ikonkę. Pamięta, gdzie stała, i na Twoje kliknięcie odkłada ją z powrotem.</span><span lang="en">It can grab your cursor, drag or minimize a window and move an icon. It remembers where the icon was and puts it back when you click.</span></p>
+    <ul>
+      <li><b><span lang="pl">Spokojny</span><span lang="en">Calm</span></b> <span lang="pl">Nie rusza myszki, okien ani ikon i rzadko się odzywa. Dobry do pracy.</span><span lang="en">Leaves your mouse, windows and icons alone and rarely speaks. Good for work.</span></li>
+      <li><b><span lang="pl">Normalny</span><span lang="en">Normal</span></b> <span lang="pl">Tak jest na początku. Zagaduje co parę minut i czasem coś spsoci.</span><span lang="en">The default. Chats every few minutes and sometimes causes a little trouble.</span></li>
+      <li><b><span lang="pl">Rozrabiaka</span><span lang="en">Troublemaker</span></b> <span lang="pl">Psoci i gada dwa razy częściej.</span><span lang="en">Twice the mischief, twice the chatter.</span></li>
+    </ul>
+    <p><span lang="pl">Tryb zmieniasz jednym kliknięciem. A gdy włączysz coś na pełnym ekranie, zwierzak sam znika, chyba że pozwolisz mu zostać.</span><span lang="en">One click switches the mode. And when something goes full screen, the pet hides on its own, unless you let it stay.</span></p>
+  </div>
+  <img lang="pl" src="obrazki/panel-pl.webp" width="392" height="858" loading="lazy" alt="Okno PulPeta: panda na śniegu przy swoim domku, pod spodem rasy, ubranka i przyciski do karmienia">
+  <img lang="en" src="obrazki/panel-en.webp" width="392" height="858" loading="lazy" alt="PulPet window: a panda in the snow by its house, with breeds, outfits and feeding buttons below">
+</section>
+
+
+<section id="bezpieczne">
+  <h2><span lang="pl">Czy to bezpieczne?</span><span lang="en">Is it safe?</span></h2>
+  <p class="pod"><span lang="pl">Dobrze, że pytasz. Program, który łapie za kursor, brzmi podejrzanie.</span><span lang="en">Good question. It's fair to be suspicious of a program that grabs your cursor.</span></p>
+  <p class="krotko"><span lang="pl">Krótko: nie zbiera haseł ani zalogowanych kont, nie wie, co piszesz, i sam nie rusza Twoich plików. Kod jest publiczny, a konta ani uprawnień administratora nie potrzebuje. Nie ma płatnego podpisu, więc Windows może ostrzec. Nie chcesz go już? Wyłącz i skasuj.</span><span lang="en">Short version: it doesn't collect passwords or logged-in accounts, doesn't know what you type and never touches your files on its own. The code is public, and it needs no account or administrator rights. It has no paid signature, so Windows may warn you. Don't want it anymore? Quit it and delete it.</span></p>
+  <details open>
+  <summary><span lang="pl">Dokładnie</span><span lang="en">The details</span></summary>
+  <dl>
+    <dt><span lang="pl">Co widzi</span><span lang="en">What it sees</span></dt>
+    <dd><span lang="pl">Nie zagląda do plików przeglądarki ani Discorda, więc nie bierze z nich zapisanych haseł ani zalogowanych kont. Zauważa, że długo piszesz, ale nie wie co. Z klawiatury sprawdza tylko Esc, który zamyka jego menu i rysowanie. Film i piosenkę poznaje po tytule, który podaje Windows, a stream na Discordzie po ruchu w oknie. Rytm muzyki liczy na bieżąco z dźwięku głośników, mikrofonu nie używa. Patrzy też, które programy obciążają komputer. Potrafi przeczytać słowo obok kursora, ale to jest wyłączone, dopóki tego nie włączysz. Obrazu ani dźwięku nie zapisuje i nigdzie nie wysyła.</span><span lang="en">It doesn't open your browser's or Discord's files, so it doesn't take saved passwords or logged-in accounts from them. It can tell you've been typing for a while, but not what you're typing. The only key it checks is Esc, to close its menu or the drawing tools. It recognizes movies and songs by the title Windows gives it, and a Discord stream by movement in the window. It works out the beat live from your speaker output and never uses the microphone. It also checks which programs are slowing your PC down. It can read a word next to your cursor, but that stays off until you turn it on. It never saves your screen or sound, and never sends them anywhere.</span></dd>
+    <dt><span lang="pl">Bank i dzieci</span><span lang="en">Banking and kids</span></dt>
+    <dd><span lang="pl">Haseł nie zbiera, ale potrafi złapać kursor. Przed przelewem przełącz go na tryb <b>Spokojny</b> albo wyłącz. Na komputerze dziecka też najlepiej zacząć od Spokojnego. Dziecko może to zmienić, bo blokady rodzicielskiej nie ma.</span><span lang="en">It doesn't collect passwords, but it can grab your cursor. Before you do any banking, switch it to <b>Calm</b> or quit it. Calm is also a good start on a child's computer. A child can change that, because there are no parental controls.</span></dd>
+    <dt><span lang="pl">Wyłączenie</span><span lang="en">Quitting</span></dt>
+    <dd><span lang="pl">Prawy przycisk na ikonce zwierzaka przy zegarze i <b>Zakończ</b>. Sam z Windowsem się nie uruchamia, dopóki tego nie włączysz.</span><span lang="en">Right-click the pet's icon by the clock and choose <b>Quit</b>. It doesn't start with Windows unless you turn that on.</span></dd>
+    <!-- Od 1.10.0 danych nie ma obok programu: „W ustawieniach kliknij Usuń dane (Delete data), a potem skasuj PulPet.exe.” -->
+    <dt><span lang="pl">Usunięcie</span><span lang="en">Removing</span></dt>
+    <dd><span lang="pl">Kliknij go prawym przyciskiem i wybierz <b>Odłóż ikony</b>. Jeśli uruchamia się z Windowsem, wyłącz to w ustawieniach. Potem wyłącz zwierzaka, zamknij jego okno i skasuj plik PulPet.exe oraz folder PulPet-dane obok niego, zwykle w Pobranych. Zestawy przedmiotów „PulPet”, jeśli je masz, usuniesz w kliencie ligi.</span><span lang="en">Right-click it and choose <b>Put icons back</b>. If it starts with Windows, turn that off in settings. Then quit it, close its window, and delete PulPet.exe and the PulPet-dane folder next to it (that's its data), usually in Downloads. If you have “PulPet” item sets, remove them in the League client.</span></dd>
+    <dt><span lang="pl">Ostrzeżenie Windows</span><span lang="en">Windows warning</span></dt>
+    <dd><span lang="pl">Przy pierwszym uruchomieniu Windows może pokazać niebieskie okno. To znaczy, że nie zna autora, bo program nie ma płatnego podpisu. Nie znaczy, że znalazł wirusa, ale też nie, że plik sprawdził. Zanim go otworzysz, możesz go przeskanować swoim antywirusem. Link przyszedł od znajomego? Zapytaj go inną drogą, czy to na pewno od niego. Jeśli masz włączoną Inteligentną kontrolę aplikacji, Windows może go całkiem zablokować. Nie wyłączaj jej dla zwierzaka.</span><span lang="en">On first launch Windows may show a blue window. It means Windows doesn't know the author, because the app has no paid signature. It doesn't mean a virus was found, but it doesn't mean the file was checked either. You can scan it with your antivirus before opening it. Got the link from a friend? Ask them another way if it was really them. If Smart App Control is on, Windows may block PulPet completely. Please don't turn it off for a pet.</span></dd>
+    <dt><span lang="pl">Internet</span><span lang="en">Internet</span></dt>
+    <dd><span lang="pl">Raz dziennie sprawdza, czy jest nowa wersja, pobiera ją z GitHuba i sam się na nią przełącza. Gdy gra piosenka, także na YouTube, wysyła tytuł i wykonawcę do darmowej bazy LRCLIB, żeby pokazać słowa. Czasem weźmie za piosenkę coś innego. Z włączoną ligą raz dziennie pobiera listy przedmiotów i kart. Każdą z tych trzech rzeczy wyłączysz w ustawieniach. Te serwisy widzą Twój adres IP, jak każda strona, którą otwierasz. Reszta zostaje na Twoim komputerze: nie ma konta, śledzenia, reklam ani zakupów.</span><span lang="en">Once a day it checks for a new version, downloads it from GitHub and switches to it by itself. When a song plays, on YouTube too, it sends the title and artist to the free lyrics database LRCLIB. Now and then it mistakes something else for a song. With League on, it downloads item and augment lists once a day. You can turn off each of the three in settings. These services see your IP address, like any website you open. Everything else stays on your computer: no account, no tracking, no ads, no purchases.</span></dd>
+    <dt><span lang="pl">Kto to robi</span><span lang="en">Who makes it</span></dt>
+    <dd><span lang="pl">Jedna osoba, 2kPat z GitHuba, nie firma. <a href="https://github.com/2kPat/pulpet">Kod jest publiczny</a>, więc każdy może sprawdzić, co program robi. Plik do pobrania powstaje z niego automatycznie na GitHubie, a przy wydaniu jest suma kontrolna. Coś Cię niepokoi albo nie działa? <a href="https://github.com/2kPat/pulpet/issues">Napisz</a>.</span><span lang="en">One person, 2kPat on GitHub, not a company. The <a href="https://github.com/2kPat/pulpet">code is public</a>, so anyone can check what the app does. GitHub builds the download from it automatically, and each release comes with a checksum. Worried about something, or something broke? <a href="https://github.com/2kPat/pulpet/issues">Write to me</a>.</span></dd>
+  </dl>
+  </details>
+</section>
+
+<section id="liga">
+  <div>
+    <h2><span lang="pl">Kibicuje Ci w League of Legends.</span><span lang="en">It cheers for you in League of Legends.</span></h2>
+    <p><span lang="pl">To opcja w PulPecie, domyślnie wyłączona. Zwierzak siada w rogu, cieszy się z zabójstw i pociesza po śmierci. Podpowiada kilka dróg zakupów obok siebie, na przykład AP i On-Hit. Kierunek wybierasz Ty: klikasz zwierzaka, żeby go zmienić, albo po prostu kupujesz, a on idzie za Tobą.</span><span lang="en">This is an optional feature, off by default. The pet sits in the corner, celebrates your kills and comforts you when you die. It shows a few build paths side by side, for example AP and On-Hit. You choose: click the pet to switch paths, or just start buying items, and it follows along.</span></p>
+    <p><span lang="pl">PulPet to niezależny, darmowy projekt. Riot Games go nie stworzyło, nie poleca i nie sprawdziło.</span><span lang="en">PulPet is an independent, free project. It is not made or endorsed by Riot Games, and Riot hasn't reviewed it.</span></p>
+  </div>
+  <img lang="pl" src="obrazki/liga-pl.webp" width="623" height="379" loading="lazy" alt="Dymek z trzema drogami dla Kai'Sy: On-Hit, AP i AP inaczej">
+  <img lang="en" src="obrazki/liga-en.webp" width="623" height="379" loading="lazy" alt="Bubble with three build paths for Kai'Sa: On-Hit, AP and an AP variant">
+  <details>
+    <summary><span lang="pl">Jak to działa z grą</span><span lang="en">How it works with the game</span></summary>
+    <dl>
+      <dt><span lang="pl">Ban i Vanguard</span><span lang="en">Bans and Vanguard</span></dt>
+      <dd><span lang="pl">Nie mogę obiecać, że bana nie będzie: o tym decyduje Riot. Mogę powiedzieć, co program robi. Nie czyta pamięci gry i nie zmienia jej plików, a w meczu nie klika i nie rusza myszą. W kliencie, na przykład przy wyborze postaci, może złapać kursor albo ruszyć okno, chyba że wybierzesz tryb Spokojny. W ARAM: Mayhem czyta nazwy kart z obrazu na ekranie. Bez włączonej ligi nie łączy się z grą ani klientem, patrzy tylko, czy okno gry jest otwarte. Nie chcesz ryzykować? Zostaw ligę wyłączoną, a przed grą zamknij PulPeta: prawy przycisk na ikonce przy zegarze i <b>Zakończ</b>.</span><span lang="en">I can't promise you won't be banned: that's Riot's decision. I can tell you what the app does. It doesn't read game memory or change game files, and during a match it never clicks or moves your mouse. In the client, for example in champ select, it can still grab your cursor or move the window, unless you use Calm mode. In ARAM: Mayhem it reads augment names from the picture on your screen. With League off, it doesn't connect to the game or client. It only checks whether the game window is open. Don't want to risk it? Leave League off and quit PulPet before you play: right-click its icon by the clock and choose <b>Quit</b>.</span></dd>
+      <dt><span lang="pl">FPS</span><span lang="en">FPS</span></dt>
+      <dd><span lang="pl">Jeszcze niezmierzone. Zwierzak rysuje się nad grą, w meczu zwykle 10–20 razy na sekundę, śnieg jest wtedy wyłączony, a psoty też, chyba że je włączysz. Na słabszym komputerze może to kosztować trochę płynności. Porównaj FPS z nim i bez niego. Gra musi działać w trybie bez ramek (Borderless).</span><span lang="en">Not measured yet. The pet is drawn over the game, usually 10–20 times a second during a match, with snow off, and pranks off unless you turn them on. It can cost some smoothness on slower computers. Compare your FPS with and without it. The game has to run in Borderless mode.</span></dd>
+      <dt><span lang="pl">Skąd bierze rady</span><span lang="en">Where the advice comes from</span></dt>
+      <dd><span lang="pl">Z wyników meczów ARAM (<a href="https://github.com/czgreat/aramhex-data">aramhex-data</a>), więc w zwykłej grze i na Arenie rady są słabsze. W ARAM: Mayhem czyta też nazwy kart z obrazu gry i oznacza je od S do C według tego, jak wypadały u Twojej postaci. W dymku mówi, którą by wziął, i daje jej złotą ramkę. Gdy brakuje danych o Twojej postaci, bierze średnią z innych. Same litery wyłączysz osobno, a razem z radami znikają i one.</span><span lang="en">From ARAM match results (<a href="https://github.com/czgreat/aramhex-data">aramhex-data</a>), so it is weaker in regular games and Arena. In ARAM: Mayhem it also reads augment names off your screen and marks them from S to C by how they did for your champion. In the bubble it says which one it would take and gives it a gold frame. If there's no data for your champion, it uses the average from others. You can turn off just the letters; turning off the advice removes them too.</span></dd>
+      <dt><span lang="pl">Jakie dane czyta</span><span lang="en">What data it reads</span></dt>
+      <dd><span lang="pl">Z Live Client Data API: wydarzenia meczu, Twój nick, wynik, złoto i przedmioty oraz postacie w meczu, także przeciwników, żeby podpowiedzieć na przykład coś na leczenie. Z lokalnego API klienta: Twój poziom, rangę, wybraną postać i mapę. Otwiera je tymczasowym kluczem z pliku lockfile, hasła do konta nie zna. W kliencie tylko czyta, chyba że włączysz zestawy przedmiotów (wtedy czyta też numer konta i zestawy, które już masz). Niczego z tego nie zapisuje ani nie wysyła. Nie sprawdza profili innych graczy i nie pokazuje tego, co gra ukrywa.</span><span lang="en">From the Live Client Data API: match events, your name, score, gold and items, and the champions in the match, enemies included, so it can suggest, for example, an anti-heal item. From the client's local API: your level, rank, selected champion and map. It opens that API with the temporary key from the lockfile and never sees your password. It only reads from the client, except for item sets if you turn them on (then it also reads your account ID and existing sets). None of this is saved or sent anywhere. It doesn't look up other players' profiles or show anything the game hides.</span></dd>
+      <dt><span lang="pl">Sklep w grze</span><span lang="en">In-game shop</span></dt>
+      <dd><span lang="pl">Zestawy przedmiotów „PulPet” zapisuje na Twoim koncie tylko wtedy, gdy to włączysz.</span><span lang="en">It saves “PulPet” item sets to your account only if you turn that on.</span></dd>
+    </dl>
+  </details>
+</section>
+
+<section id="koniec">
+  <h2><span lang="pl">To co, bierzesz go do domu?</span><span lang="en">So, taking it home?</span></h2>
+  <a class="pobierz" href="https://github.com/2kPat/pulpet/releases/latest/download/PulPet.exe"><span lang="pl">Pobierz PulPeta</span><span lang="en">Download PulPet</span></a>
+  <p><a href="#bezpieczne"><span lang="pl">Czy to bezpieczne?</span><span lang="en">Is it safe?</span></a></p>
+</section>
+</main>
+
+<footer>
+  <p>
+    <a href="https://github.com/2kPat/pulpet"><span lang="pl">Kod i dokładny opis na GitHubie</span><span lang="en">Code and details on GitHub</span></a>
+    <a href="https://github.com/2kPat/pulpet/issues"><span lang="pl">Zgłoś błąd albo pomysł</span><span lang="en">Report a bug or share an idea</span></a>
+  </p>
+  <p>PulPet isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p>
+</footer>
+
+<dialog id="po" aria-labelledby="po-t">
+  <h2 id="po-t"><span lang="pl">Już się pobiera. Co dalej?</span><span lang="en">It's downloading. What next?</span></h2>
+  <ol>
+    <li><span lang="pl">Otwórz <b>PulPet.exe</b> z folderu Pobrane.</span><span lang="en">Open <b>PulPet.exe</b> from your Downloads folder.</span></li>
+    <li>
+      <span lang="pl">Windows może pokazać niebieskie okno. To znaczy, że nie zna autora. Nie znaczy, że znalazł wirusa, ale też nie, że plik sprawdził. Możesz go najpierw przeskanować swoim antywirusem. Jeśli chcesz uruchomić: <b>Więcej informacji</b>, potem <b>Uruchom mimo to</b>.</span><span lang="en">Windows may show a blue window. It means Windows doesn't know the author. It doesn't mean a virus was found, but the file wasn't checked either. You can scan it with your antivirus first. If you're comfortable running it: <b>More info</b>, then <b>Run anyway</b>.</span>
+      <div class="okienko" aria-hidden="true"><b><span lang="pl">System Windows ochronił ten komputer</span><span lang="en">Windows protected your PC</span></b><u><span lang="pl">Więcej informacji</span><span lang="en">More info</span></u></div>
+    </li>
+    <li><span lang="pl">Zwierzak spadnie z nieba. Prawy przycisk na nim otwiera menu.</span><span lang="en">Your pet falls from the sky. Right-click it for the menu.</span></li>
+  </ol>
+  <p><span lang="pl">Nie masz pewności? Zajrzyj do <a href="#bezpieczne">„Czy to bezpieczne?”</a> albo po prostu skasuj plik: dopóki go nie otworzysz, nic się nie uruchomi. Jeśli zablokuje go Inteligentna kontrola aplikacji, nie wyłączaj jej dla zwierzaka.</span><span lang="en">Not sure? Read <a href="#bezpieczne">“Is it safe?”</a> or just delete the file: nothing runs until you open it. If Smart App Control blocks it, don't turn that off for a pet.</span></p>
+  <form method="dialog"><button><span lang="pl">Jasne</span><span lang="en">Got it</span></button></form>
+</dialog>
+
+<div id="zwierzak">
+  <p class="dymek" hidden></p>
+  <button type="button" class="klatka"></button>
+</div>
+
+<script src="zwierzaki.js"></script>
+<script src="strona.js"></script>
+</body>
+</html>

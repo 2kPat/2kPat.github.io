@@ -1,0 +1,165 @@
+@font-face { font-family: Rubik; font-weight: 400; src: url(czcionki/Rubik-Regular.ttf); font-display: swap; }
+@font-face { font-family: Rubik; font-weight: 700; src: url(czcionki/Rubik-Bold.ttf); font-display: swap; }
+
+:root {
+  --niebo: #D5E6F2; --tusz: #1C2B45; --cichy: #44566F; --zolty: #FFCB3D; --linia: #A6C1D6;
+  --bok: clamp(20px, 5vw, 84px);
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-padding-top: 24px; }
+body { background: var(--niebo); color: var(--tusz); font: 400 18px/1.55 Rubik, sans-serif; overflow-x: hidden; }
+html[lang=pl] [lang=en], html[lang=en] [lang=pl] { display: none; }
+h2 { font-size: clamp(30px, 4.6vw, 60px); line-height: 1.04; letter-spacing: -.02em; word-spacing: .06em; text-wrap: balance; }
+p { max-width: 34em; text-wrap: pretty; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: 3px; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--tusz); outline-offset: 3px; border-radius: 8px; }
+section { padding-inline: var(--bok); }
+
+header { position: absolute; inset: 14px var(--bok) auto; display: flex; justify-content: flex-end; gap: 8px; z-index: 3; }
+header button { background: none; border: 0; min-height: 44px; padding: 0 12px; cursor: pointer; font-size: 16px; border-radius: 10px; }
+header button:hover { background: #fff8; }
+/* Gdy zwierzak chodzi po dole ekranu, przycisk do uspokojenia go jest obok niego. */
+.na-dole header { z-index: 6; } /* nad zwierzakiem, bo siada tuż obok przycisku */
+.na-dole #siad { position: fixed; right: 16px; bottom: 14px; background: #fff; box-shadow: 0 0 0 1px var(--linia); }
+
+/* Napis, po którym chodzi zwierzak */
+#start { min-height: min(100svh, 980px); display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: clamp(28px, 5vh, 64px); }
+#napis { font-size: min(28.6vw, 46svh); line-height: .8; letter-spacing: -.035em; margin: 186px 0 0 -.045em; white-space: nowrap; user-select: none; }
+#napis i { display: inline-block; width: 0; height: 0; }
+.wstep { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px 48px; margin-top: clamp(26px, 5vh, 52px); }
+.haslo { font-size: clamp(25px, 2.9vw, 40px); line-height: 1.15; max-width: 13em; letter-spacing: -.01em; }
+.co-robi { margin-top: 12px; color: var(--cichy); }
+.bierz { font-size: 16px; color: var(--cichy); }
+.bierz p { margin-top: 12px; }
+.bierz a:not(.pobierz) { display: inline-block; padding: 6px 0; margin-right: 18px; }
+/* Nad zwierzakiem: przechodzi za przyciskiem i nie zabiera mu kliknięć. */
+.pobierz { position: relative; z-index: 6; display: inline-block; background: var(--zolty); color: var(--tusz); font-weight: 700; font-size: 21px; text-decoration: none; padding: 17px 30px 18px; border-radius: 16px; box-shadow: 0 5px 0 #D9971A; transition: transform .12s ease-out, box-shadow .12s ease-out; }
+.pobierz:hover { transform: translateY(-2px); box-shadow: 0 7px 0 #D9971A; }
+.pobierz:active { transform: translateY(5px); box-shadow: 0 0 0 #D9971A; }
+
+/* Zwierzak: pasek 16 klatek, --k to numer */
+.klatka { --k: 10; width: var(--w, 150px); aspect-ratio: 240 / 219; background: var(--z) calc(var(--k) / 15 * 100%) 0 / 1600% 100% no-repeat; border: 0; padding: 0; }
+.dymek { background: #fff; border-radius: 16px; padding: 11px 16px 12px; font-size: 16px; line-height: 1.35; box-shadow: 0 1px 0 var(--linia), 0 4px 14px #1c2b4518; width: max-content; max-width: min(290px, 74vw); overflow-wrap: break-word; position: relative; text-wrap: pretty; }
+.dymek::after { content: ""; position: absolute; left: var(--ogon, 50%); top: 100%; margin-left: -8px; border: 8px solid transparent; border-top-color: #fff; border-bottom: 0; }
+
+#zwierzak { position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 5; }
+#zwierzak .klatka { position: absolute; left: calc(var(--w) / -2); bottom: calc(var(--w) * -.1); cursor: grab; touch-action: none; transform-origin: 50% 89%; background-color: transparent; }
+#zwierzak .klatka:active { cursor: grabbing; }
+#zwierzak .dymek { position: absolute; max-width: min(380px, 74vw); bottom: calc(var(--w) * .74); left: 0; pointer-events: none; animation: dymek .18s ease-out; }
+#zwierzak .dymek[hidden] { display: none; }
+.serce { position: absolute; width: 18px; height: 16px; left: var(--x); bottom: calc(var(--w) * .62); pointer-events: none; animation: serce .95s ease-out both; animation-delay: var(--o); background: #F25353; clip-path: path("M9 16C3 11 0 8 0 4.6 0 2 2 0 4.5 0 6.500 0 8.200 1 9 2.700 9.800 1 11.500 0 13.500 0 16 0 18 2 18 4.600 18 8 15 11 9 16z"); }
+@keyframes serce { from { opacity: 0; transform: translateY(12px) scale(.4); } 30% { opacity: 1; } to { opacity: 0; transform: translateY(-46px) scale(1); } }
+@keyframes dymek { from { opacity: 0; transform: translateY(6px); } }
+
+#pokaz { padding-top: 8px; }
+.kino { position: relative; width: min(100%, 86svh * 16 / 9); margin-inline: auto; border-radius: 22px; overflow: hidden; box-shadow: 0 24px 60px -22px #1c2b4570; }
+.tylko-pc { text-align: center; margin-top: 34px; }
+.kino video { display: block; cursor: pointer; width: 100%; height: auto; }
+.kino p { position: absolute; left: 14px; bottom: 14px; display: flex; gap: 8px; }
+.kino button { background: #1c2b45e6; color: #fff; border: 0; border-radius: 12px; min-height: 44px; padding: 0 16px; font-size: 16px; cursor: pointer; }
+.kino button:hover { background: var(--tusz); }
+.kino button:focus-visible { outline-color: var(--zolty); }
+
+#wybor { padding-top: clamp(70px, 11vh, 130px); }
+.pod { margin-top: 14px; color: var(--cichy); }
+#stado { display: grid; grid-template-columns: repeat(auto-fill, minmax(clamp(92px, 11.5vw, 146px), 1fr)); gap: 6px 4px; margin: 34px 0 26px; }
+#stado button { background: none; border: 0; padding: 4px 2px 10px; border-radius: 18px; cursor: pointer; font-size: 15px; line-height: 1.2; }
+#stado i { display: block; aspect-ratio: 240 / 219; background: url(zwierzaki/wszystkie.webp) var(--x) var(--y) / 700% 700%; transition: transform .16s ease-out; transform-origin: 50% 90%; }
+#stado button:hover i { transform: translateY(-5px); }
+#stado button[aria-pressed=true] { background: var(--zolty); font-weight: 700; }
+
+#stado:not(.wszystkie) button:nth-child(n+17) { display: none; }
+#wszystkie { background: #fff; border: 0; border-radius: 13px; min-height: 48px; padding: 0 22px; margin-bottom: 12px; cursor: pointer; box-shadow: 0 0 0 1px var(--linia); }
+#wszystkie:hover { background: #fff8; }
+.tylko-tel { display: none; }
+.na-komputer ~ p .na-pc { display: none; }
+
+.scena { padding-top: clamp(76px, 12vh, 136px); }
+#film > .rusza { width: 100%; margin-top: clamp(-34px, -2.4vw, -8px); }
+.obok { display: grid; grid-template-columns: 1fr 1.25fr; gap: 10px 56px; align-items: center; margin-top: 44px; }
+.obok .rusza { grid-column: 2; grid-row: 1 / 3; }
+
+#rysunek { display: grid; grid-template-columns: 1fr minmax(0, 480px); gap: 40px 64px; align-items: center; }
+#rysunek h2 + p { margin-top: 18px; }
+.kartka { position: relative; padding-top: 34px; }
+.kartka svg { display: block; width: 100%; overflow: visible; }
+.kartka path { fill: none; stroke: #D94452; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.kartka.widac path { transition: stroke-dashoffset .55s ease-in-out; transition-delay: calc(var(--n) * .5s); stroke-dashoffset: 0; }
+.kartka .klatka { --w: 38%; position: absolute; left: 31%; bottom: 1.5%; translate: -170% 0; }
+.kartka.widac .klatka { translate: 0 0; }
+.kartka .dymek { position: absolute; left: 34%; top: 38%; z-index: 1; opacity: 0; max-width: min(220px, 62%); --ogon: 32%; }
+.kartka.widac .dymek { opacity: 1; transition: opacity .25s 3.700s; }
+
+.rozmowy { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 34px 24px; margin-top: 40px; }
+.rozmowa { display: grid; grid-template-columns: auto auto; gap: 0 8px; justify-content: center; align-items: end; --w: clamp(120px, 13vw, 180px); }
+.rozmowa .dymek { max-width: min(200px, 42vw); }
+.rozmowa .dymek:nth-child(1) { justify-self: end; margin-bottom: 18px; --ogon: 72%; }
+.rozmowa .dymek:nth-child(2) { margin-bottom: 2px; --ogon: 28%; }
+.rozmowa .klatka:nth-child(3) { justify-self: end; }
+.rozmowa .klatka:nth-child(4) { transform: scaleX(-1); }
+
+#okno { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 392px); gap: 36px clamp(40px, 9vw, 150px); align-items: center; padding-top: clamp(90px, 14vh, 160px); }
+#okno p { margin-top: 18px; }
+#okno ul { list-style: none; padding: 0; margin-top: 26px; max-width: 34em; }
+#okno li { display: grid; grid-template-columns: 7.2em 1fr; gap: 0 14px; padding: 12px 0; border-top: 1px solid var(--linia); }
+#okno li:last-child { border-bottom: 1px solid var(--linia); }
+#okno img { border-radius: 14px; box-shadow: 0 0 0 1px var(--linia), 0 24px 60px -18px #1c2b4559; }
+
+#liga { background: #fff; margin-top: clamp(100px, 16vh, 180px); padding-block: clamp(56px, 9vh, 100px); display: grid; grid-template-columns: 1fr minmax(0, 560px); gap: 36px 64px; align-items: center; }
+#liga h2 { font-size: clamp(28px, 3.600vw, 46px); }
+#liga h2 ~ p { margin-top: 18px; }
+#liga details { grid-column: 1 / -1; }
+#bezpieczne .krotko { margin-top: 26px; font-size: clamp(20px, 1.8vw, 25px); line-height: 1.45; }
+#bezpieczne details { margin-top: 22px; }
+#bezpieczne dl { margin-top: 14px; }
+summary { cursor: pointer; font-weight: 700; min-height: 44px; padding-top: 8px; width: max-content; max-width: 100%; }
+#liga dl { margin-top: 14px; }
+
+#bezpieczne { padding-top: clamp(64px, 10vh, 110px); }
+dl { display: grid; grid-template-columns: minmax(120px, 230px) 1fr; gap: 18px 40px; margin-top: 30px; }
+dt { font-weight: 700; }
+dd { max-width: 38em; }
+
+#po { margin: auto; border: 0; border-radius: 22px; padding: 30px 34px 28px; width: min(540px, calc(100vw - 32px)); color: var(--tusz); background: #fff; box-shadow: 0 30px 80px -20px #1c2b4580; }
+#po::backdrop { background: #1c2b4566; }
+#po h2 { font-size: 30px; }
+#po ol { padding-left: 1.2em; margin: 20px 0; display: grid; gap: 14px; }
+#po li::marker { font-weight: 700; }
+#po > p { font-size: 15px; color: var(--cichy); }
+#po button { margin-top: 20px; min-height: 46px; padding: 0 26px; border: 0; border-radius: 13px; background: var(--niebo); font-weight: 700; cursor: pointer; }
+.okienko { background: #0F5EA8; color: #fff; padding: 16px 18px 18px; margin-top: 12px; border-radius: 4px; display: grid; gap: 10px; font-size: 15px; }
+.okienko u { justify-self: start; outline: 3px solid var(--zolty); outline-offset: 5px; border-radius: 2px; }
+
+#koniec { padding-block: clamp(60px, 11vh, 120px) clamp(70px, 12vh, 130px); display: grid; justify-items: start; gap: 28px; }
+#koniec h2 { font-size: clamp(38px, 7.500vw, 104px); letter-spacing: -.03em; }
+#koniec p { font-size: 16px; color: var(--cichy); }
+
+footer { padding: 26px var(--bok) 150px; border-top: 1px solid var(--linia); font-size: 14px; color: var(--cichy); }
+footer p { max-width: 62em; }
+footer p + p { margin-top: 14px; }
+footer a { display: inline-block; padding: 10px 0; margin-right: 26px; font-size: 16px; color: var(--tusz); }
+
+@media (max-width: 820px) {
+  body { font-size: 17px; }
+  .pobierz { font-size: 19px; padding-inline: 22px; }
+  #napis { margin-top: 130px; }
+  .obok, #rysunek, #okno, #liga { grid-template-columns: minmax(0, 1fr); }
+  .obok .rusza { grid-column: 1; grid-row: auto; }
+  .rusza { width: min(100%, 460px) !important; margin-inline: auto; }
+  .na-dole #siad { display: none; } /* w rogu i tak już siedzi */
+  #okno img { width: min(100%, 340px); margin-inline: auto; }
+  #stado:not(.wszystkie) button:nth-child(n+13) { display: none; }
+  .rozmowa:nth-child(3) { display: none; }
+  .kino { width: min(100%, 480px, 80svh * .8); border-radius: 18px; }
+  .tylko-pc, #film > .rusza { display: none; } /* popcorn pokazał już film */
+  .tylko-tel { display: block; margin-top: 26px; }
+  .na-komputer { margin-top: 12px; font-size: 16px; color: var(--cichy); }
+  .na-dole #zwierzak .klatka { touch-action: pan-y; } /* palec zaczynający na zwierzaku dalej przewija */
+  dl { grid-template-columns: 1fr; gap: 2px; }
+  dd { margin-bottom: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
